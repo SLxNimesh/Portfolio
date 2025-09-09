@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nimesh — Portfolio</title>
+  <meta name="description" content="Portfolio of Nimesh Sanjana — Full Stack Web Developer & Graphic Designer" />
+
+  <!-- Google Font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f7f8fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#0b74db; /* change to your highlight color */
+      --maxw:1000px;
+      --radius:12px;
+      --shadow: 0 6px 20px rgba(12,20,40,0.08);
+      color-scheme: light;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg, var(--bg), #eef2f8 120%);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:24px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--maxw);
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      margin-bottom:18px;
+    }
+
+    .avatar{
+      width:84px;
+      height:84px;
+      border-radius:14px;
+      background:linear-gradient(135deg,#e6f0ff,#fff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:28px;
+      color:var(--accent);
+      box-shadow:var(--shadow);
+      flex:0 0 84px;
+    }
+
+    .hgroup{flex:1}
+    .name{
+      margin:0;
+      font-size:20px;
+      font-weight:800;
+      letter-spacing:0.2px;
+    }
+    .sub{
+      margin:4px 0 0 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .top-actions{
+      display:flex;
+      gap:8px;
+    }
+    .btn{
+      background:var(--card);
+      border-radius:10px;
+      padding:8px 12px;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(15,23,42,0.04);
+      cursor:pointer;
+      font-weight:600;
+      font-size:13px;
+    }
+    .btn.primary{
+      background:linear-gradient(90deg,var(--accent), #0b6ad0);
+      color:#fff;
+      border:none;
+    }
+
+    main{
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:18px;
+      align-items:start;
+    }
+
+    /* Left column card */
+    .card{
+      background:var(--card);
+      padding:18px;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .left .section-title{
+      font-weight:700;
+      margin-bottom:8px;
+      font-size:14px;
+    }
+    .contact-list, .skill-list{
+      list-style:none;
+      padding:0;
+      margin:0;
+      font-size:14px;
+      color:var(--muted);
+    }
+    .contact-list li{margin-bottom:8px}
+    .skill-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .badge{
+      background:#f1f5f9;
+      padding:6px 8px;
+      border-radius:8px;
+      font-weight:600;
+      font-size:13px;
+      color:#0f172a;
+      border:1px solid rgba(15,23,42,0.03);
+    }
+
+    /* Right column */
+    .right-section{display:flex;flex-direction:column;gap:14px}
+    .hero{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:flex-start;
+    }
+    .objective{
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      padding:14px;
+      border-radius:10px;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(12,20,40,0.03);
+    }
+    h3{margin:0 0 8px 0}
+    p.lead{margin:0;color:var(--muted);line-height:1.45}
+
+    .projects-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:12px;
+    }
+    .project{
+      background:#fff;
+      border-radius:10px;
+      padding:12px;
+      box-shadow:0 6px 18px rgba(10,20,40,0.04);
+      border:1px solid rgba(12,20,40,0.03);
+    }
+    .project h4{margin:0 0 6px 0;font-size:15px}
+    .project p{margin:0;color:var(--muted);font-size:13px}
+
+    .links{display:flex;gap:10px;margin-top:12px}
+    .small{font-size:13px;color:var(--muted)}
+
+    footer{
+      margin-top:18px;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* responsive */
+    @media (max-width:880px){
+      main{grid-template-columns:1fr}
+      .avatar{width:72px;height:72px}
+    }
+
+    /* subtle hover */
+    a.link:hover, .btn:hover{transform:translateY(-2px);transition:all .18s ease}
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <header>
+      <div class="avatar" aria-hidden="true">
+        NS
+      </div>
+
+      <div class="hgroup">
+        <h1 class="name">W.M.M. Nimesh Sanjana Dilshan Perera</h1>
+        <div class="sub">• Web Developer • Graphic Designer • Video Editor</div>
+      </div>
+
+      <div class="top-actions">
+        <!-- REPLACE: link to downloadable CV -->
+        <a class="btn" href="CV.pdf" id="downloadCv" onclick="alert('Thanks you for downloading')">Download CV</a>
+        <!-- REPLACE: link to portfolio live site / GitHub -->
+        <a class="btn primary" href="#" id="hireBtn">Contact</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- LEFT column -->
+      <aside class="left">
+        <div class="card">
+          <div class="section-title">Contact</div>
+          <ul class="contact-list">
+            <li><strong>Phone:</strong> 076 274 6096</li>
+            <!-- REPLACE: your real email -->
+            <li><strong>Email:</strong> nimesh.perera@gmail.com</li>
+            <li><strong>Location:</strong> Kadawatha, Sri Lanka</li>
+          </ul>
+
+          <hr style="margin:12px 0;border:none;border-top:1px solid rgba(12,20,40,0.04)">
+
+          <div class="section-title">Skills</div>
+          <div class="skill-badges">
+            <!-- Add/remove badges as needed -->
+            <span class="badge">HTML</span>
+            <span class="badge">CSS</span>
+            <span class="badge">JavaScript</span>
+            <span class="badge">React</span>
+            <span class="badge">Node.js</span>
+            <span class="badge">MongoDB</span>
+            <span class="badge">Git</span>
+            <span class="badge">Figma</span>
+            <span class="badge">Photoshop</span>
+            <span class="badge">Illustrator</span>
+            <span class="badge">Premiere Pro</span> <!-- ADDED: Premiere Pro -->
+          </div>
+
+          <hr style="margin:12px 0;border:none;border-top:1px solid rgba(12,20,40,0.04)">
+
+          <div class="section-title">Education</div>
+          <div class="small">
+            <strong>Certificate:</strong> Full Stack Web Dev, University of Moratuwa (2022)<br>
+            <strong>Diploma:</strong> Web & Graphic Design — (Institute name, year)<br>
+            <strong>G.C.E. O/L:</strong> St. Francis College (2019)
+          </div>
+
+          <hr style="margin:12px 0;border:none;border-top:1px solid rgba(12,20,40,0.04)">
+
+          <div class="section-title">Languages</div>
+          <div class="small">Sinhala (native), English (good)</div>
+        </div>
+      </aside>
+
+      <!-- RIGHT column -->
+      <section class="right-section">
+        <div class="hero card objective" aria-labelledby="objective-heading">
+          <div>
+            <h3 id="objective-heading">Career Objective</h3>
+            <p class="lead">Motivated Full Stack Developer and Graphic Designer with a Diploma in Web & Graphic Design and a Certificate in Full Stack Web Development from the University of Moratuwa. I build responsive websites, attractive UI/UX, and short promotional videos using Premiere Pro. Looking to join a team where I can apply both design and development skills.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Projects</h3>
+          <div class="projects-grid">
+            <article class="project" id="proj-portfolio">
+              <h4>Portfolio Website</h4>
+              <p>Personal site showcasing web & design projects. Built with HTML/CSS/JS. Designed in Figma.</p>
+              <div class="links">
+                <a class="link" href="#" onclick="alert('Replace with your live demo link')">Live</a>
+                <a class="link" href="#" onclick="alert('Replace with repo link')">Code</a>
+              </div>
+            </article>
+
+            <article class="project" id="proj-ecom">
+              <h4>E-commerce App (Course)</h4>
+              <p>React front-end + Node/Express backend. Features product listing, cart and mock checkout.</p>
+              <div class="links">
+                <a class="link" href="#" onclick="alert('Replace with demo')">Demo</a>
+                <a class="link" href="#" onclick="alert('Replace with repo')">Code</a>
+              </div>
+            </article>
+
+            <article class="project">
+              <h4>Graphic Design — Branding</h4>
+              <p>Logos, posters and social media graphics created in Photoshop & Illustrator.</p>
+              <div class="links">
+                <a class="link" href="#" onclick="alert('Replace with images link')">Gallery</a>
+              </div>
+            </article>
+
+            <article class="project">
+              <h4>Video Edits (Premiere Pro)</h4>
+              <p>Short promotional videos and social clips edited in Adobe Premiere Pro.</p>
+              <div class="links">
+                <a class="link" href="#" onclick="alert('Replace with video link')">Watch</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Experience & Projects (short)</h3>
+          <p class="small">
+            • Built and deployed portfolio site; optimized images and performance.<br>
+            • Developed a full-stack e-commerce mock app as a course capstone.<br>
+            • Designed branding and promotional materials for small clients.<br>
+            • Edited social promotional videos using Premiere Pro.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Contact</h3>
+          <p class="small">Email: nimesh.perera@gmail.com • Phone: 076 274 6096</p>
+          <p class="small">GitHub: <span id="gh">github.com/your-username</span> • Portfolio: <span id="pf">your-portfolio-link</span></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Nimesh Sanjana — Built with ♥
+    </footer>
+  </div>
+
+  <script>
+    // small interactions
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Replace these actions with real routes or set href attributes instead of onclick alerts
+    document.getElementById('hireBtn').addEventListener('click', function(){
+      location.href = 'mailto:nimesh.perera@gmail.com?subject=Opportunity%20Enquiry';
+    });
+
+    // Optional: if you want to provide a direct download, set an href to the CV PDF file.
+    // document.getElementById('downloadCv').href = 'path/to/your-cv.pdf';
+  </script>
+</body>
+</html>
